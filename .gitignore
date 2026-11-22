@@ -1,0 +1,8 @@
+.DS_Store
+._*
+*.log
+*.panic
+*.ips
+EFI/OC/Logs/
+SysReport/
+config.plist.before-*
