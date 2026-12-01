@@ -69,7 +69,7 @@ classq_fq_codel.c
 ioreg -rc WTLWireless -l -w0 | grep -E 'MtkState|MtkNativeAbi|MtkMacAddr'
 ```
 
-如果 `MtkState` 显示以太网形态而不是 `W6 pass`，说明 Native 没接管。发行版不能关闭「私人 Wi-Fi 地址」，需要硬件 MAC 得等上游合并 PR #15，见 `WIFI-BLUETOOTH.md`。
+如果 `MtkState` 显示以太网形态而不是 `W6 pass`，说明 Native 没接管。发行版暂时不能关闭「私人 Wi-Fi 地址」——这项已有解决方案，等上游更新后随正式版切换，见 `WIFI-BLUETOOTH.md`。
 
 不要用 Intel `itlwm`/`AirportItlwm` 驱动 MediaTek。
 

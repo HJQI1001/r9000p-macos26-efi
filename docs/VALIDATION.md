@@ -121,7 +121,7 @@ EFI 文件总数 77（含 SHA256SUMS.txt）
 | 双低音功放 | AW88399 无驱动，当前 2.0 |
 | 睡眠 | 全局禁用（`SleepDisabled=1`） |
 | 240 Hz 物理刷新 | **未做**独立测量（高帧率相机/外部采集） |
-| 私人 Wi-Fi 地址 | 发行版不可关闭（等上游合并 PR #15） |
+| 私人 Wi-Fi 地址 | 发行版暂不可关闭；方案已有，待上游更新 |
 | `SecureBootModel=Default` | 未验证（当前 `Disabled`） |
 | 无 T2 机型 SMBIOS | 未验证 |
 

@@ -21,16 +21,16 @@
 | HiDPI | ❌ 不可用 | 驱动未实现 scaler，三条路径均失败，见 `docs/DISPLAY-240HZ.md` |
 | 亮度 | ⚠️ 硬件固定 + 软件调光 | 驱动写 DPCD 非原子，配置层无解 |
 | 有线网络 | ✅ | RTL8125，en0 |
-| **Wi-Fi** | ✅ **原生菜单可用** | 官方 WTLWireless 0.15.5 发行版，`mtkfe=native`；私人地址暂不可关闭 |
+| **Wi-Fi** | ✅ **原生菜单可用** | 官方 WTLWireless 0.15.5 发行版，`mtkfe=native`；私人 Wi-Fi 地址已有解决方案，待上游更新 |
 | **蓝牙** | ✅ 可用 | 冷/热启动均 ready，A2DP 出声，0 份新增报告 |
 | 音频 | ⚠️ 2.0 | ALC287 双高音；2× AW88399 低音功放未驱动 |
 | 键盘/触控板 | ✅ | VoodooPS2 + VoodooI2C；亮度键映射需抓真实 HID usage |
 | 摄像头/麦克风 | ✅ | UVC 识别、QuickTime 预览、麦克风电平均正常 |
 | 电池 | ✅ | SMCBatteryManager |
-| **合盖** | ✅ 不误判 | `SSDT-LID0` 令 `_LID` 恒为 1；代价是合盖继续运行 |
+| **合盖** | ✅ 不误判 | `SSDT-LID0` 令 `_LID` 恒为 1，系统不误判；屏幕仍随开合盖亮灭，但系统不进入睡眠 |
 | 睡眠 | ❌ 关闭 | NVIDIA 无可靠唤醒路径，`SleepDisabled=1` |
 | **Apple ID** | ❌ 未登录 | 认证能过、令牌不落地，指向设备身份层，见 `docs/APPLE-ID.md` |
-| AirDrop / 隔空播放 | ❌ | 驱动不创建 `awdl0` |
+| AirDrop / 隔空播放 | ❌ 待上游 | 驱动暂不创建 `awdl0`；已有解决方案，待上游更新 |
 | WPA3 / 802.1X / 漫游 / 隐藏 SSID | ❌ | 驱动只实现 WPA2-PSK 4 次握手 |
 
 ## 硬件
@@ -128,7 +128,7 @@ EFI **不能**包含 NullMoth/NVIDIA 的系统驱动；它们由 1401 Mac 安装
   - `LegionBtFix` 0.3.0 用的是 masked byte window（LE own-address 43 字节、BT clock 51 字节），不是固定文件偏移，所以不存在"版本错位就崩"的问题
   - `Application Triggered Fault` 的**单次**报告不等于崩溃循环，要用 `bluetoothd` PID 与报告数量判断
 
-  仓库内使用他的**官方 0.15.5 发行版**。发行版功能完整，唯一限制是不能关闭「私人 Wi-Fi 地址」；写回硬件 MAC 所需的 PR #15 尚未合并，等上游更新后切换。
+  仓库内使用他的**官方 0.15.5 发行版**。发行版功能完整，暂时不能关闭「私人 Wi-Fi 地址」；这项已有解决方案，等上游更新后随正式版切换。
 
 - **[@Yangcheng811](https://github.com/Yangcheng811)** —— 维护 `tahoe-wcl-ready-25g422` 分支。测试机的自建构建基于该分支并合并 PR #15，用于验证"关闭私人地址 → 使用出厂 MAC"这条路径。
 

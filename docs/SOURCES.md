@@ -14,7 +14,7 @@
 | VoodooI2C / VoodooI2CHID | 2.9.1 / 1.0 | I2C 触控板/输入 |
 | VoodooPS2Controller | 2.3.8 | PS/2 输入（本机未实际加载） |
 | RTL812xLucy | 1.1.302 | RTL8125 有线网 |
-| WTLWireless | **仓库内 0.15.5 官方发行版** | MT7925 Wi-Fi 核心 + Native 原生菜单 + BT 固件加载；私人地址写回等上游 PR #15 |
+| WTLWireless | **仓库内 0.15.5 官方发行版** | MT7925 Wi-Fi 核心 + Native 原生菜单 + BT 固件加载；私人地址方案已有，待上游更新 |
 | BlueToolFixup | 2.7.2 | 蓝牙修复依赖（公开 EFI 禁用） |
 | LegionBtFix | 0.3.0 | 蓝牙补丁（公开 EFI 禁用）；25G342 补丁点未验证 |
 | NMXAudio | 测试机安装版本/来源未核实 | 基础音频；不随 EFI 分发 |

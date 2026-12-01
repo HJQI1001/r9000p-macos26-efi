@@ -67,7 +67,7 @@ NullMoth 的 NVRM/NVAccel/NVRMFB/NVRMAGDC 是安装在 macOS `/Library` 的系�
 ## 5. post-install
 
 - 有线网络：确认 en0 是 RTL8125；不要把 Wi-Fi 当成 en0。
-- Wi-Fi：仓库内 0.15.5 官方发行版已支持原生菜单，需要 `Kernel/Add` 的 Native 条目 + `mtkfe=native mtknativeif=1`；私人地址暂不可关闭，见 `WIFI-BLUETOOTH.md`。
+- Wi-Fi：仓库内 0.15.5 官方发行版已支持原生菜单，需要 `Kernel/Add` 的 Native 条目 + `mtkfe=native mtknativeif=1`；私人 Wi-Fi 地址已有解决方案，待上游更新，见 `WIFI-BLUETOOTH.md`。
 - 蓝牙：三件套已启用（`BlueToolFixup` → `LegionBtFix` → `WTLWirelessBt`），冷/热启动都有实测数据；单次 `Application Triggered Fault` 属正常。
 - 音频：1401 可能安装 NMXAudio；不要同时叠 AppleALC/SimpleHDA/VoodooHDA，AW88399 低音炮尚无 83LV 可用实现。
 - 摄像头/麦克风：TCC 与 AMFI 分开排查；先检查 USB、应用 usage keys/entitlements 和隐私开关。
