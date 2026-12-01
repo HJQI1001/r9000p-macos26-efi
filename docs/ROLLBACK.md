@@ -21,10 +21,10 @@
 
 如果只是改了 SMBIOS/启动项：
 
-1. 备份当前 `EFI/OC/config.plist`。
-2. 用之前的 `config.plist` 覆盖。
+1. 备份当前实际使用的 config（可能是 `config.plist`、`config-after-nvidia.plist` 或临时 `config-logging.plist`）。
+2. 用对应阶段的旧 config 覆盖；不要跨阶段混用安装版与 NVIDIA 驱动后版。
 3. 重新用同版本 `ocvalidate` 校验。
-4. 启动并检查序列号/启动项。
+4. 启动并检查序列号/启动项；日志配置排错后恢复 `Target=0` 的日用配置。
 
 ## 3. 关闭某个功能
 
@@ -33,17 +33,29 @@
 | 功能 | 条目 |
 |---|---|
 | 蓝牙 | `BlueToolFixup.kext`、`LegionBtFix.kext`、`WTLWireless...WTLWirelessBt.kext` |
-| Wi-Fi | `WTLWireless.kext` |
+| Wi-Fi 原生菜单 | `WTLWireless...WTLWirelessNative.kext`（核心 `WTLWireless.kext` 保留，退回以太网形态） |
+| Wi-Fi 全部 | `WTLWireless.kext`（连同两个插件一起，否则插件找不到父 kext） |
 | 亮度键 | `BrightnessKeys.kext` |
 | TSC 同步 | `ForgedInvariant.kext`（仅在确认它是问题来源时） |
 
-一次只关一项，重启验证。
+一次只关一项，重启验证。蓝牙出问题时先只禁用 `LegionBtFix.kext`，再考虑回退另外两项；不要叠加其他蓝牙参数。
+
+## 3.1 合盖行为回滚（SSDT-LID0）
+
+`SSDT-LID0` 让系统认为盖子常开。如果要恢复"合盖休眠"的原始行为：
+
+1. `ACPI/Add` 里把 `SSDT-LID0.aml` 的 `Enabled` 改为 `false`
+2. `ACPI/Patch` 里把 `_LID → XLID` 那条（`TableSignature=DSDT`）改为 `false`
+3. **两条必须同时关**，只关一条会让 `_LID` 缺失或重名
+
+回滚后合盖会重新触发 Clamshell Sleep。测试机不这么做是因为 NVIDIA 没有可靠唤醒路径。
 
 ## 4. 显示异常
 
 - 删除 `/Library/NullMoth/edid-override/` 下的 override（先备份）。
-- 检查 `nullmoth-backlight` NVRAM 是否为 0；可按 `TROUBLESHOOTING.md` 删除该键。
+- 检查 `nullmoth-backlight`、背光日志和 DPMS；`02 00 00` 是 logical target 0（约 5%），不是严格电气零。仅在确认它导致异常时定向删除该键。
 - 若掉 640×480，优先恢复 60 Hz/默认 EDID，不要在低分辨率状态继续改 EDID。
+- 如果有已验证的 1401 入口，可使用 “Start once without NVIDIA driver” 或 “Remove NVIDIA driver”；不要清空整个 NVRAM。
 
 ## 5. NVIDIA 驱动
 

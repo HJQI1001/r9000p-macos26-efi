@@ -24,11 +24,13 @@
 
 与 macOS 显示相关的最低设置：
 
-- Above 4G Decoding：开启
+- **共享显存（UMA Frame Buffer）：保持默认 512M**。调到 4G 会挤占 4GB 以下的 PCI 地址空间，独显 BAR 可能分配不出来，表现为卡在 `IOPCIFamily` 初始化
 - CSM：关闭
 - Secure Boot：关闭（配合 OpenCore `SecureBootModel=Disabled`）
 - 内屏要由 RTX 5060 驱动时：显卡模式设为 **Discrete / 独显直连**
 - 不要在 Hybrid 模式下把 macOS 设成唯一启动项：当前 OpenCore 排除了 `IONDRVSupport`，Hybrid 下可能黑屏
+- **本机 BIOS 没有 "Above 4G Decoding" 选项**，不要去找。有些教程要求开这一项，但这台机器不存在该开关
+- 显卡的 Resizable BAR 保持关闭；OpenCore 侧 `ResizeGpuBars=-1`、`ResizeAppleGpuBars=0`
 
 不同 BIOS 版本的选项名称可能不同；不要把其他机型/版本的完整 BIOS 配置直接套用。
 
@@ -45,5 +47,5 @@ ALC287 的 codec 相同不代表功放拓扑相同。本机的两个 AW88399 与
 ## 已知硬件限制
 
 - 610M 在 macOS 没有原生驱动；内屏需要走 NVIDIA 或混合输出实验路径。
-- 摄像头/麦克风的 TCC 权限在 `amfi=0x80` 下可能不弹窗。
-- 睡眠/唤醒未完成验收。
+- 摄像头/麦克风 TCC 与 AMFI 是不同机制；`amfi=0x80` 不是权限修复。若未弹窗，先检查 USB 枚举、应用 usage keys/entitlements 和系统隐私开关。
+- 睡眠/唤醒未完成验收，当前保持关闭。

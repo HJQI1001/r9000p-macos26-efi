@@ -21,11 +21,12 @@
 
 ## 公开 EFI 的功能差异
 
-- 拆成两份 config：`config.plist` 为安装安全版（不排除 `IONDRVSupport`、无 NVIDIA/AMFI 参数、AMFIPass 关闭）；`config-after-nvidia.plist` 为 1401 驱动后的参考。
+- 拆成三份 config：`config.plist` 为安装安全版（不排除 `IONDRVSupport`、无 NVIDIA/AMFI 参数、AMFIPass 关闭）；`config-after-nvidia.plist` 为 1401 驱动后的参考；`config-logging.plist` 为驱动后临时日志配置。
 - 使用 `OpenHfsPlus.efi` 代替 Apple `HfsPlus.efi`。
 - 不再加载 `apfs_aligned.efi`，依赖 OpenCore 的 APFS jumpstart；`UEFI/APFS/EnableJumpstart=true`。
 - 删除 `Misc/Tools` 的两个 1401/NullMoth 恢复入口。
-- 保留其余 ACPI/kext/AMD patches/启动参数；两份 config 均通过同源 `ocvalidate`。
+- 保留其余 ACPI/kext/AMD patches/启动参数；三份 config 均通过同源 `ocvalidate`。日用配置 `Misc/Debug/Target=0`（不写文件），只有临时日志配置设为 67。
+- WTLWireless 使用**官方 0.15.5 发行版**（含 LICENSE/NOTICE），不使用个人自建的 ad-hoc 签名构建；自建测试版仅在文档中描述，不随仓库分发。
 - NVIDIA 驱动不在 EFI 中；由 1401 安装到 macOS `/Library`。
 
 这些差异意味着公开 EFI **不是测试机私有 EFI 的逐字节副本**。首次使用应从 60 Hz、有线网络和最小外设开始验证。
@@ -42,7 +43,7 @@
 
 ## 提交前检查
 
-- `EFI/OC/config.plist` 的 SMBIOS 四项必须保持占位，直到使用者本地生成。
-- 不得提交 `config.plist.before-*`、`*.log`、`*.panic`、`SysReport`、`system-profile.json`。
+- 三份 config 的 SMBIOS 四项必须保持占位，直到使用者本地生成。
+- 不得提交 `config.plist.before-*`、`*.log`、`*.panic`、SysReport 生成的转储或 `system-profile.json`。
 - 不得提交个人 MAC/IP/SSID/序列号/Apple ID。
-- 提交前运行 `ocvalidate`，并检查 `git diff --cached`。
+- 提交前对三份 config 运行 `ocvalidate`，检查 SHA-256 清单，并检查 `git diff --cached`。
